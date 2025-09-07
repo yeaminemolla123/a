@@ -1,0 +1,72 @@
+ import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+export default function Home() {
+  const texts = ["Yeamine ❤️ Shadin ❤️ Foisal", "Friendship Forever 🫂", "Memories That Last ✨"];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % texts.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-700 via-indigo-800 to-black flex flex-col items-center justify-center text-white px-4">
+      
+      {/* Glassmorphism Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="backdrop-blur-xl bg-white/10 p-8 rounded-2xl shadow-2xl border border-white/20 max-w-2xl w-full text-center"
+      >
+        {/* Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 1 }}
+          className="text-4xl md:text-5xl font-bold tracking-wide"
+        >
+          Welcome to <span className="text-pink-400">Yeamine's</span> World 🌎
+        </motion.h1>
+
+        {/* Typing Text */}
+        <motion.p
+          key={texts[index]}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mt-5 text-lg md:text-xl text-gray-200 italic"
+        >
+          {texts[index]}
+        </motion.p>
+
+        {/* Buttons */}
+        <div className="mt-8 flex justify-center gap-4">
+          <motion.a
+            whileHover={{ scale: 1.1 }}
+            href="#about"
+            className="px-6 py-3 bg-pink-500 rounded-full shadow-lg hover:bg-pink-600 transition-all"
+          >
+            About Us
+          </motion.a>
+          <motion.a
+            whileHover={{ scale: 1.1 }}
+            href="#gallery"
+            className="px-6 py-3 bg-indigo-500 rounded-full shadow-lg hover:bg-indigo-600 transition-all"
+          >
+            Gallery
+          </motion.a>
+        </div>
+      </motion.div>
+
+      {/* Footer */}
+      <footer className="mt-10 text-gray-400 text-sm">
+        © 2025 Yeamine • Built with ❤️ and AI
+      </footer>
+    </div>
+  );
+}
